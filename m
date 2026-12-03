@@ -1,96 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796299108;
-	b=0bDuBhDiCKx0aGGytHQF3JIRGAjZfhqI7YcapIAh8o9z6FgXB4UDaHmiNwqh1wLLbaB3
-	 h2aTCyEJNYDsO2ACJ7lGE5gWp/FGGA4L/63MLFidh+cKHD9AJVR2ku85//NyuOAEXCdb3
-	 VbztEaAsiietqjsdELzN8aRnNETlHYLUCMt27kbGMtNmfHKW5jml54bGShjEOJ0L6VqLo
-	 jY04T88mRyZP1it6WaMJUhMGZ/7O6027cWsJyOT62mndSRT+jnwdWkNeNIdBCd2HliyRF
-	 sTR9aLw2at3Vpur/1lYlW48+hRHsXkOpkjzV1mm4UctKxO876K/kNrx6fMaAM/i4qWg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299108;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=39Jd/4YyY+dpj4D0E9iR9Z88PbtP9L73EcuFH1GBTJk=;
-	b=k1N3g/UE68hyBZy7N8Mk2o3bn7KILtmLPmikMJ4q1uGgYAxf1sdF79pfka+9bVhmavin
-	 hPFbIK07cKfFKuFjzYPsCiHBlR+BeT17jw8MOG0Ia4Owjw5p649w1MzomnzjinnbkqrgN
-	 liZiiH0EUQRrXE+mnzwyv9UFwJqKXzV7NwaT6Y3jZIKms5IqtnOxTHECBdO/ATn/Nkrfe
-	 p6Kn7hfcN+oNa93bROLb/XFYpjx/LrlS0UDwBExWz1RY1kNYPq3CDv5P7awZxpqGqXCHo
-	 MSNmAyeNCTMjaZm6uZ00HClYwML0PVQkZ/1BzJb2abxIiyVwtWPydqAfu1XRhNu6y9w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vvlkeuIS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DD8606A332
-	for <linux-hams@vger.kernel.org>; Thu,  3 Dec 2026 11:58:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53DD8606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vvlkeuIS
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-679aeeddc6bso14109536d50.2
-        for <linux-hams@vger.kernel.org>; Thu, 03 Dec 2026 03:58:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796299107; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jPQdrn/mCA73++Z1z/Wknn2zz//bhrsnfiHi6cRAxPx9IYQe4V6dqMc4O13FVTsD9s
-         GJnWtQxcZz1hvbqc3YkZKCR5O5Tnq5H37ZbvcDDm5fLwEioYAelR/hgrhYIZ04sS5c/f
-         H7icVP1jZEzyQeDVhthUa4d0tAMK4FXErsNT3atS65g0N/kaSs1hzYW7l5kEe22mN8aW
-         Mh1Hx+zoDZyNmj7xDoKuawDavBCUiYD7ZWn7SGADlyZJ1yXS86+i63m4zCCtS2XuQCRm
-         SJNuOS4mVGvTlTAt+SZpa1dIE2q6i9PFxO1YsGR8T/gFH05zm1HszUS508GEXZB/+NRb
-         TxRg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=39Jd/4YyY+dpj4D0E9iR9Z88PbtP9L73EcuFH1GBTJk=;
-        fh=yvyQ0fNR7evt9jL2wClrmYYCzRjxmggS8kmKCqDY7Yw=;
-        b=h66cLN1n2VVWvtHkjQcMKunSr4mgj6kPXqjyUcpvyvZEiY8zVpGczPse4vJBz5pXdv
-         A8fxhEo3SRKYabJ5PUBs0jM/LV26DfEP9FF+M1RzNWyzQ7/GiClZkijDAe7tFnmPpykm
-         wM6LMJmO771gEMfYUKvIVpcOyUe3G/IzUP2w8rEwsjt2Xu7tC9p0uP1C0vT/HRRpjhWR
-         exkWSXZlHWs6bOtEF1YwKgDhHu54ix0vd/4Nd+zFy5ab/DWURmeqWHWfsob61LeMjk0t
-         wtxnRS6l0MXpy/86SIcFRWJQzGxJ2ZiWlIjgCQBEGnNagb4TwTwjPxYgifVCTSP1+hkN
-         tINg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796299107; x=1796903907; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=39Jd/4YyY+dpj4D0E9iR9Z88PbtP9L73EcuFH1GBTJk=;
-        b=vvlkeuISnPS68qsp7pyB4wCljjCWgClDaYYEASVb5HkO0HOPRktIFHeNNDL08H/YKl
-         5uLDgS0V3gPr4+IAKIRby1ogKb8lvmV+i1ZqfV9rYMxhMcvov9cuR6nbiR41+q8XN9xC
-         jlJ2tQbzpGrdwsOn5nC5+LQb0ib9mB8Pt69EkW7T5y/gaQDuPmvIAOlLCUPhFOoAOjd/
-         nfRHEnDMKDLPIwu5DC0NfUwHpaVB8lBUmcyHJG/lLR7wILEUQu8N85pAwzD81Q1umQbW
-         dneHkk6ShoArBZTwDNnzaopq3/fN9Hdh0i//91rTuj3dkb9acJ6Ew3xQ4XejpLPIFz1Z
-         KLkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796299107; x=1796903907;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=39Jd/4YyY+dpj4D0E9iR9Z88PbtP9L73EcuFH1GBTJk=;
-        b=vjwMwc9IQ9AcfS98iG/Jd57vA0oXF2NNortuXbyX38If0hfkO7G2D1VCdzrcLrB8ln
-         Rlk4R4fyU5em5lWMABVsFW6ccdrC7YzbthzMk3866soMi++Bgat+wQoZYyLHFxs9bXUX
-         fbaL34oacGEtymwsRse80LEFBYDHjyacsyNxP9ygFly6A/Pkn+MMbw0O4bHWSOdNYEbL
-         hXTwqEKSRvCvuKbm1t6w2BjFBqUfOn1Kcpl003DgF1AuyUxAsPJQyAMrI+4RpJQA5xjC
-         A7jGEu5vemHJRmzA5UHinS2u5DafkLFbsGVwLl8Qi9ObZtjhAOhn/5mDAye4ZNf4hX5K
-         RnGw==
-X-Gm-Message-State: APuU4Z/Tl7KnCzrQ76OL0OwL8+Slvci6MejWzpxhsIrWYTK+V0Pm01cQ
-	E/0FGBIYSqGghbYtW4XWtp2IaZDfOE7g4CBK5+oKMn/SFtnEd74ovbP0ofoiK4zSe5hmKxjOAxi
-	/XB7T6RkFNCpPToFS3PsghHmkmJFMBMk0CA==
-X-Gm-Gg: AZFdTZcCK3jIiKU1zbargZi9MimKpz5TI2bOye9g5zH5+OGjSiKkspL6tP3yscacAVG
-	RtFL+3VyvQM4lLnHDanM2phLZycvWub3NIbgxnrHUrq6cc7ze0E8eQg0CUCMP7WqQKaxhV3B1Ds
-	QLDkXftB/x6bb/O06SSkpH+vpN8e2hJqh4AWVqryTzTOiSgy1/j/Dbama6YWrP25NU8OQ06aq9D
-	bMajjLmLQ4X8nueAy0bySkibkjHeOZomtqvcfogXVfcV4/Lx0C9o21fuivKep6VrxVBNKV/G6ST
-	LWbOYIgQQlclUZZMxby8xDGyRzcXdiwwIwdhS0eILOPz6bwbDfiZgKQmcYKxHDWKerayY7jpH74
-	FoKyOz6t9UahzTaSH2q8kT1ZMSkAgoKAvvkE5jD5533myKWBW1ocE/Efmh4KINJL8OzOrIHVnc3
-	nRxzl6RYRwhnUN5Q==
-X-Received: by 2002:a05:690e:169a:b0:67c:6e6b:2b58 with SMTP id
- 956f58d0204a3-67e314f708cmr13300139d50.29.1796299107459; Thu, 03 Dec 2026
- 03:58:27 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.78.144.185
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796314083;
+	b=wpfaTLSGX5oweTYdIUFK0WvL8LgjMrrjaBIj6y0N2hQIcvKMOuKOMA/QdxPJvdpgjlon
+	 4H/0df+kEmB2aGP/UFQEjh25Jwdn4l95atsnxGqy8fPUMyJryTrDBGfPQSbEBtBqQucmx
+	 pap0c3o/Rw5jBkcxgw1V/xCUYVackk2AHm9ECSbBb6KdhIjATMn9pDdvDebhMPBkqwsMe
+	 zIb/hpF0NSo1leycIRfLioTigQuqlMacg67nVaAKrAP7NECV31bKJYejx5haJruk7xnFM
+	 4QGS9YpRzY3u+HqH6bB13OH0R1VhU6EmRLh5LjdiSUxSEpTVX7K/ZL3HUUEsuzD7B6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314083;
+	h=DMARC-Filter:Received:Subject:To:References:From:Message-ID:Date:
+	 User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CFnNL/UcSXlYMdw4VlNfTMPvwWhGTP82LlFiHIudKaY=;
+	b=5pAG6su0Owvn7XhvkBgX5sN5aSwhJzxmhS+XLS+FRntj7mlB1IaKOEiuFJ/zQOMka/06
+	 zGHae4Ve5PR9muxi04C4dFACS9ZbnFpEL7Je3WNMQ6o3sV72PaIjs86mVrPdnlJajDFHc
+	 S4V5DQDKBxxiyzxtnVXAxxS5dJPOGYGIYK14ifbyOn6whb5EOpAy4uzX7krqNI8O1Lhx7
+	 UimJPSf4pQXcAMSC/zuQ5Zv/gpYPy8ts7q6+k9gSdHGCEAOYEMDZnonRGot7X7X6rhc10
+	 BzXYef2HwOHrA+xtXhFwArw9ownoGp0ViRRIXe8fdag9kX6pQoE7EF3EgeweGyQlZRQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=trinnet.net;
+	spf=pass smtp.mailfrom=trinnet.net;
+	arc=none smtp.remote-ip=96.78.144.185
+Received: from trinity3.trinnet.net (trinity.trinnet.net [96.78.144.185])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5C35C606A322
+	for <linux-hams@vger.kernel.org>; Thu,  3 Dec 2026 16:08:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C35C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=trinnet.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=trinnet.net
+Received: from trinity4.trinnet.net (trinity4.trinnet.net [192.168.0.11])
+	by trinity3.trinnet.net (TrinityOS hardened/8.15.2) with ESMTP id 6B3G7t2j015366
+	for <linux-hams@vger.kernel.org>; Thu, 3 Dec 2026 08:07:55 -0800
+Subject: Re: Introduction & JNOS ?
+To: Linux-Hams <linux-hams@vger.kernel.org>
+References: <eaf5983c-4b51-403e-a7d9-32c0feb9d056@qso.com>
+ <248c4f3a-afa0-469b-aa80-1e3b7df6d183@qso.com>
+From: David Ranch <linux-hams@trinnet.net>
+Message-ID: <2e87b258-ddb1-a579-4d0f-baf7bb954411@trinnet.net>
+Date: Thu, 3 Dec 2026 08:07:55 -0800
+User-Agent: Mozilla/5.0 (X11; Linux i686; rv:45.0) Gecko/20100101
+ Thunderbird/45.8.0
 X-Mailing-List: linux-hams@vger.kernel.org
 List-Id: <linux-hams.vger.kernel.org>
 List-Post: <mailto:linux-hams@vger.kernel.org>
@@ -100,46 +48,43 @@ List-Unsubscribe: <mailto:linux-hams+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hams+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Bernard Pidoux <bernard.f6bvp@gmail.com>
-Date: Thu, 3 Dec 2026 12:58:16 +0100
-X-Gm-Features: Aa3M54ounk1CaR31LECOnfzXGgWbrq17RqVEhlhk_IuopTvqovQr-8PZHCqMBTY
-Message-ID: <CAFAa3YDx-xWVQpt5fvQjuE3a6Y==-LqMSPdMecCiLpbnG27tVQ@mail.gmail.com>
-Subject: ROSE packet layer: a descriptive specification, and the FPAC protocols
-To: linux-hams@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+In-Reply-To: <248c4f3a-afa0-469b-aa80-1e3b7df6d183@qso.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hello,
 
-No specification of ROSE was ever published.
-The RATS announced a "ROSE Implementer's Guide", but no copy of it is
-known, and the reference has always been the source code.
+Hello Bruce,
 
-I have written a descriptive specification of the ROSE packet layer,
-as its two implementations behave on the air.
-The first one is the RATS ROSE switch of Tom Moulton, W2VY, whose
-source code (1988 to 1995) can now be found on the Internet Archive.
-The second one is the ROSE protocol family of the Linux kernel.
-The document covers the packet formats, the facilities byte by byte,
-logical channels, call setup and routing, loop detection, flow
-control, reset, clearing, link failures, timers, causes and
-diagnostics, with notes for protocol analysers.
-It was checked against a 24-hour capture of real traffic on an FPAC
-node with 13 ROSE neighbours.
+> I notice the 'langelaar.net' site seems to not be answering. Is it 
+> gone gone ?  or just temp down ?
 
-It is on GitHub, repository f6bvp/rose-spec, under the CC BY 4.0 licence.
-It is also on my web site, f6bvp dot org, page rose-spec.
+I had read that it was temporarily down for a while due to the previous 
+PHP Internet fiasco but I just checked and https://www.langelaar.net/ is 
+working.  The front page has a form of initial captcha to get past 
+before you can see the rest of the site but it's working.
 
-FPAC uses ROSE, but it is not part of ROSE.
-A second document describes the protocols that FPAC nodes use between
-themselves: the FPAC/1 announcement, the route exchange on FPACRT
-calls and the White Pages messages on WP calls.
-It is in the doc directory of the fpac-4.2 branch of f6bvp/fpac on
-GitHub, and on f6bvp dot org, page fpac-protocols.
 
-Both documents were written to help the work now going on in Wireshark
-on the dissection of amateur radio protocols, but they may help anyone
-who works on ROSE or FPAC.
-Corrections and additions are welcome.
+> I suppose I could use KA9Q NOS but I haven't been able to find a 
+> version of either one (ka9q or jnos) that will successfully compile 
+> under Mint (Ubuntu 24 based).
 
-73,
-Bernard F6BVP
+There are lots of BBS programs out there still and I have a list of ones 
+you might consider here including JNOS, BPQ32, FBB, BBS2, etc.
+
+https://www.trinityos.com/HAM/CentosDigitalModes/hampacketizing-centos.html#9.packet-apps-and-daemons
+
+
+
+> Plan to start off with just tcp/ip connection and get used to 
+> operating that way until I can get another HW Tnc to use with my Kwd 
+> HF rig on 10m Packet.
+
+A lot has been recently changing in terms of HF / VHF modems these days 
+where several new modems are available (depending on your chosen BBS 
+software).  Some of these options include Mercury, Data2G, Modem73, 
+VardeFM, Vara/Xara, etc.  There are still some HF BBSes using the 
+classic 300bps AFSK mode but many BBSes have been adopting these new 
+modes due to their substantially better reliability, performance, etc.
+
+--David
+KI6ZHD
